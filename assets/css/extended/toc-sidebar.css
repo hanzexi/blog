@@ -1,4 +1,12 @@
 /* Wide screens: turn the in-flow TOC into a fixed sidebar on the right. */
+:root {
+    --toc-sidebar-hover: #2f6f8f;
+}
+
+:root[data-theme="dark"] {
+    --toc-sidebar-hover: #8fc7e8;
+}
+
 @media (min-width: 1220px) {
     .post-single details.toc {
         position: fixed;
@@ -53,6 +61,7 @@
 
     .post-single details.toc .inner a:hover,
     .post-single details.toc .inner a:focus-visible {
+        color: var(--toc-sidebar-hover);
         text-decoration: none;
         font-size: 1.1em;
         font-weight: 700;
