@@ -2778,7 +2778,8 @@ a {
         display: grid;
         grid-template-columns: minmax(0, 760px) 248px;
         align-items: start;
-        gap: 56px;
+        column-gap: 56px;
+        row-gap: 0;
         max-width: 1064px;
     }
 
