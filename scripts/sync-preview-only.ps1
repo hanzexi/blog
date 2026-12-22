@@ -90,7 +90,7 @@ try {
     $newHead = ($result.Output -split "`n" | Select-Object -Last 1).Trim()
     if ($newHead -ne $localSha) { throw "VM HEAD ($newHead) does not match local HEAD ($localSha)." }
 
-    Write-Host "Preview synced to local commit $($localSha.Substring(0, 7)) — nothing was pushed." -ForegroundColor Green
+    Write-Host "Preview synced to local commit $($localSha.Substring(0, 7)) - nothing was pushed." -ForegroundColor Green
     Write-Host 'Open http://192.168.18.101:1313/ (Hugo rebuilds automatically in a few seconds).'
 }
 finally {

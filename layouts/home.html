@@ -2,7 +2,12 @@
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- $posts = $posts.ByDate.Reverse }}
 {{- $count := len $posts }}
-{{- $topics := first 4 (site.Taxonomies.tags.ByCount) }}
+{{- $topicNames := slice "Hugo" "Docker" "Python" "Linux" -}}
+{{- $topics := slice -}}
+{{- range $topicNames -}}
+    {{- $term := site.GetPage (printf "/tags/%s" (lower .)) -}}
+    {{- if $term -}}{{- $topics = $topics | append $term -}}{{- end -}}
+{{- end -}}
 {{- $latest := index $posts 0 }}
 
 <section class="hero" aria-labelledby="hero-title">
@@ -61,7 +66,7 @@
             <h2>Build ·<br>Write ·<br><em>Share.</em></h2>
             <div class="note-sheet__rule"></div>
             <div class="note-sheet__topics">
-                {{- range $topics }}<span>{{ .Page.LinkTitle }}</span>{{ end -}}
+                {{- range $topics }}<span>{{ .LinkTitle }}</span>{{ end -}}
             </div>
             <div class="note-sheet__bottom">
                 <span>EST. 2026</span>
@@ -72,9 +77,6 @@
             <span class="float-card__label">最新笔记</span>
             <strong>{{ $latest.Title }}</strong>
             <span class="float-card__meta">{{ $latest.Date.Format "2006.01.02" }} · {{ $latest.ReadingTime }} 分钟</span>
-        </div>
-        <div class="float-card float-card--topics" aria-hidden="true">
-            <span>Hugo</span><span>Docker</span><span>Python</span><span>Linux</span>
         </div>
     </div>
 </section>
@@ -93,9 +95,9 @@
             全部<span>{{ $count }}</span>
         </button>
         {{- range $topics }}
-        <button class="topic-filter__btn" type="button" data-filter="{{ .Page.LinkTitle | lower }}"
-            data-label="{{ .Page.LinkTitle }}" aria-pressed="false">
-            {{ .Page.LinkTitle }}<span>{{ .Count }}</span>
+        <button class="topic-filter__btn" type="button" data-filter="{{ .LinkTitle | lower }}"
+            data-label="{{ .LinkTitle }}" aria-pressed="false">
+            {{ .LinkTitle }}<span>{{ len .Pages }}</span>
         </button>
         {{- end }}
     </div>

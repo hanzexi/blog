@@ -275,6 +275,10 @@ a {
     color: var(--primary);
 }
 
+.header-nav .brand {
+    display: inline-flex;
+}
+
 .brand:hover {
     color: var(--primary);
 }
@@ -539,7 +543,7 @@ a {
     background: var(--cover-bg);
     color: var(--cover-fg);
     box-shadow: 0 34px 70px -28px rgba(13, 37, 27, 0.62), inset 0 2px 0 rgba(255, 255, 255, 0.08);
-    transform: rotate(4deg);
+    transform: translateY(-22px) rotate(4deg);
 }
 
 .note-sheet::before {
@@ -685,12 +689,12 @@ a {
 }
 
 .float-card--latest {
-    bottom: 24px;
-    left: 0;
+    bottom: 0;
+    left: -6px;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    width: 236px;
+    width: 228px;
     padding: 15px 16px 14px;
     transform: rotate(-2deg);
 }
@@ -2848,10 +2852,6 @@ a {
         margin: 0 auto;
     }
 
-    .float-card--topics {
-        display: grid;
-    }
-
     .note-card--lead .note-card__main {
         max-width: 74%;
     }
@@ -3112,6 +3112,7 @@ a {
     .note-sheet {
         width: 250px;
         padding: 22px 22px 20px 30px;
+        transform: translateY(-16px) rotate(4deg);
     }
 
     .note-sheet__mark {
