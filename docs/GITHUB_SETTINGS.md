@@ -10,7 +10,7 @@
 
 - 仓库为公开仓库，默认分支 `main`，GitHub Pages 已启用（`has_pages = true`）。
 - 工作流 `Deploy Hugo site to Pages`（`.github/workflows/deploy.yml`）处于 active 状态。
-- 本次搭建期间的推送均成功触发 `Deploy Hugo site to Pages`（例如 #13、#14；最新结果以 Actions 页面为准）；线上站点返回 HTTP 200。
+- 本次搭建期间的推送均成功触发 `Deploy Hugo site to Pages`（#13–#16；最新结果以 Actions 页面为准）；线上站点返回 HTTP 200。
 - DNS 中 `blog.986520.xyz` 的 CNAME 指向 `hanzexi.github.io`；HTTPS 可正常访问，证书有效。
 - `http://blog.986520.xyz/` 当前直接返回 HTTP 200，**没有**跳转到 HTTPS，说明 Pages 的 **Enforce HTTPS** 很可能尚未开启。建议你在 GitHub 网页确认并开启。
 
