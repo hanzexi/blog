@@ -90,7 +90,7 @@ try {
         if ($result.Code -ne 0) { throw "scp failed:`n$($result.Output)" }
 
         Write-Host "[5/5] Fast-forwarding VM checkout ..."
-        $remoteCommand = "set -e; cd '$VmRepo'; git fetch --quiet '$RemoteBundle' 'refs/remotes/origin/$Branch:refs/remotes/origin/$Branch'; git merge --ff-only --quiet 'origin/$Branch'; git rev-parse HEAD"
+        $remoteCommand = "set -e; cd '$VmRepo'; git fetch --quiet '$RemoteBundle' 'refs/remotes/origin/${Branch}:refs/remotes/origin/${Branch}'; git merge --ff-only --quiet 'origin/$Branch'; git rev-parse HEAD"
         $result = Invoke-External -Exe $Ssh -Arguments ($SshOptions + @($VmHost, $remoteCommand))
         if ($result.Code -ne 0) { throw "VM git fast-forward failed:`n$($result.Output)" }
         $newHead = ($result.Output -split "`n" | Select-Object -Last 1).Trim()
