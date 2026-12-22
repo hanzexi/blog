@@ -8,20 +8,23 @@ $ErrorActionPreference = 'Continue'
 $RepoDir = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 
 $GitCommand = Get-Command git.exe -ErrorAction SilentlyContinue
-if (-not $GitCommand) {
+$Git = $null
+if ($GitCommand) {
+    $Git = $GitCommand.Source
+}
+else {
     $candidates = @(
         (Join-Path $env:ProgramFiles 'Git\cmd\git.exe'),
         (Join-Path $env:LOCALAPPDATA 'Programs\Git\cmd\git.exe')
     )
     foreach ($candidate in $candidates) {
-        if (Test-Path $candidate) { $GitCommand = Get-Item $candidate; break }
+        if (Test-Path $candidate) { $Git = $candidate; break }
     }
 }
-if (-not $GitCommand) {
+if (-not $Git) {
     Write-Host 'ERROR: git.exe not found in PATH.' -ForegroundColor Red
     exit 1
 }
-$Git = $GitCommand.Source
 
 $SshCommand = Get-Command ssh.exe -ErrorAction SilentlyContinue
 $ScpCommand = Get-Command scp.exe -ErrorAction SilentlyContinue
