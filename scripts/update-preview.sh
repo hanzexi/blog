@@ -9,7 +9,7 @@ REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_DIR"
 
 echo "[1/3] 拉取最新 main（仅快进）"
-git pull --ff-only
+git -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 pull --ff-only
 
 echo "[2/3] 构建校验"
 /usr/local/bin/hugo --gc --minify
