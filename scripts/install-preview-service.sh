@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在 ubuntu-vm101 上安装/更新 systemd 预览与自动同步单元。
+# 在 ubuntu-vm101 上安装/更新 systemd 预览单元。
 # 用法：sudo bash scripts/install-preview-service.sh
 
 set -euo pipefail
@@ -21,13 +21,16 @@ if [[ ! -x /usr/local/bin/hugo ]]; then
   exit 1
 fi
 
-for unit in hugo-preview.service hugo-preview-sync.service hugo-preview-sync.timer; do
-  install -m 0644 "$REPO_DIR/deploy/$unit" "/etc/systemd/system/$unit"
+# 清理早期版本安装过的自动拉取单元（当前由 Win11 的 scripts/sync-to-vm.ps1 同步）。
+for old_unit in hugo-preview-sync.timer hugo-preview-sync.service; do
+  systemctl disable --now "$old_unit" >/dev/null 2>&1 || true
+  rm -f "/etc/systemd/system/$old_unit"
 done
 
-systemctl daemon-reload
-systemctl enable hugo-preview.service hugo-preview-sync.timer
-systemctl restart hugo-preview.service
-systemctl restart hugo-preview-sync.timer
+install -m 0644 "$REPO_DIR/deploy/hugo-preview.service" /etc/systemd/system/hugo-preview.service
 
-systemctl --no-pager --full --lines=0 status hugo-preview.service hugo-preview-sync.timer || true
+systemctl daemon-reload
+systemctl enable hugo-preview.service
+systemctl restart hugo-preview.service
+
+systemctl --no-pager --full --lines=0 status hugo-preview.service || true

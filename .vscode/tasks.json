@@ -16,10 +16,16 @@
       "problemMatcher": []
     },
     {
-      "label": "Hugo: 立即刷新 VM 预览",
+      "label": "Hugo: 同步到 VM 预览",
       "type": "process",
-      "command": "ssh",
-      "args": ["hugo-vm", "/home/ubuntu/blog/scripts/update-preview.sh"],
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\sync-to-vm.ps1"
+      ],
       "problemMatcher": []
     },
     {
@@ -27,6 +33,12 @@
       "type": "process",
       "command": "powershell",
       "args": ["-NoProfile", "-Command", "Start-Process 'http://192.168.18.101:1313/'"],
+      "problemMatcher": []
+    },
+    {
+      "label": "发布: 推送 GitHub 并同步 VM 预览",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Git: 推送 main 到 GitHub", "Hugo: 同步到 VM 预览"],
       "problemMatcher": []
     }
   ]
