@@ -13,6 +13,7 @@
 
 - **虚拟机**：Ubuntu 24.04.5 LTS，2 vCPU / 4 GB 内存 / 40 GB 磁盘，时区 `Asia/Shanghai`。
 - **Hugo**：`v0.161.1 extended`，安装在 `/usr/local/bin/hugo`，与 GitHub Actions 使用的版本一致。
+- **主题**：PaperMod，上游 `master` 快照 `2ede2cd`（2026-12-20），要求 Hugo `>= 0.158.0`；本站 Hugo 满足要求。详见 [主题版本记录](docs/THEME_UPDATE.md)。
 - **VM 仓库**：`/home/ubuntu/blog`，由 Win11 通过 SSH 同步 GitHub `main` 的 Git 提交。
 - **实时预览**：`hugo-preview.service` 监听 `0.0.0.0:1313`，并用 `--baseURL http://192.168.18.101:1313/` 覆盖生产地址。
 - **Win11 工作副本**：`D:\Download\moxingshujumulu\Hugo`，`origin` 为 `git@github.com:hanzexi/blog.git`。
@@ -95,6 +96,7 @@ ssh hugo-vm
 | 自定义域名 | `blog.986520.xyz` | `CNAME`；DNS 中 `blog` 的 CNAME 指向 `hanzexi.github.io` |
 | 站点时区 | `Asia/Shanghai` | `hugo.yaml` 的 `timeZone`；VM 时区也已设为上海 |
 | Hugo 版本 | `0.161.1` extended | `.github/workflows/deploy.yml` 与 VM 的 `/usr/local/bin/hugo` 保持一致 |
+| PaperMod 版本 | 上游 `master` @ `2ede2cd` | `themes/PaperMod/` 为完整上游快照；升级前核对 `min_version`，步骤见 [主题版本记录](docs/THEME_UPDATE.md) |
 | VM 预览同步 | `scripts/sync-to-vm.ps1` | Win11 通过 SSH 把 Git bundle 发给 VM；无后台定时任务 |
 | VM 路径 | `/home/ubuntu/blog` | systemd 单元、安装脚本按此路径编写 |
 | SSH 别名 | `hugo-vm` → `ubuntu@192.168.18.101` | Win11 的 `C:\Users\r9123\.ssh\config`（不在 Git 仓库内） |
@@ -127,6 +129,6 @@ cd /home/ubuntu/blog && ./deploy.sh
 
 - **预览没更新**：先确认 `git push origin main` 成功，再运行 `Hugo: 同步到 VM 预览`。若提示本地有未推送提交，先推送；若提示 VM 有未提交改动，用 `ssh hugo-vm "cd /home/ubuntu/blog && git status --short --branch"` 检查。确认 VM 上没有需要保留的改动后，才可在 VM 上执行 `git reset --hard origin/main`，再重新同步。
 - **同步脚本连不上 VM**：确认 `ssh hugo-vm hostname` 返回 `ubuntu-vm101`，且 Win11 与 `192.168.18.101` 在同一局域网。
-- **构建报错**：在 VM 上运行 `cd /home/ubuntu/blog && ./deploy.sh` 查看完整输出；主题的少量 Hugo 弃用警告目前不影响构建。
+- **构建报错**：在 VM 上运行 `cd /home/ubuntu/blog && ./deploy.sh` 查看完整输出。当前主题已移除 Hugo 0.158 的弃用调用；本地可用 `hugo --gc --minify --panicOnWarning` 把警告当作错误来排查。
 - **线上没更新**：打开 <https://github.com/hanzexi/blog/actions> 查看最近一次 `Deploy Hugo site to Pages` 是否成功，并核对 Pages 的 Source 仍为 GitHub Actions。
 - **端口无法访问**：`ssh hugo-vm "ss -ltnp | grep 1313"` 和 `journalctl -u hugo-preview.service -n 50 --no-pager`。

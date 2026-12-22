@@ -10,7 +10,7 @@ categories:
   - "技术"
 ---
 
-## 文件批量重命命
+## 文件批量重命名
 
 ```python
 import os, glob

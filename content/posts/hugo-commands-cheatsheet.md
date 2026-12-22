@@ -115,38 +115,55 @@ hugo --minify
 
 # 包含草稿内容一起构建
 hugo -D
-```bash
+
 # 清理 public/ 目录后重新构建
 hugo --cleanDestinationDir
+```
 
 ---
 
 ## GitHub Pages 部署（CI/CD）
 
-我们的博客使用 GitHub Actions 自动构建和部署。配置文件在 `.github/workflows/deploy.yml`：
+我们的博客使用 GitHub Actions 自动构建和部署。工作流位于 `.github/workflows/deploy.yml`，推送到 `main` 后由官方 Pages Actions 发布 `public/`：
 
 ```yaml
 name: Deploy Hugo site to Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: recursive
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.161.1'
           extended: true
-      - run: hugo --minify
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Build
+        run: hugo --minify
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          path: ./public
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 ```
 
 **本地测试构建：**
@@ -160,20 +177,24 @@ hugo --minify --environment production -b "https://your-domain.com"
 
 ## Git 工作流
 
-我们使用 WSL + SSH 推送至 GitHub：
+在 Win11 的工作副本中提交并推送；需要刷新局域网预览时，再运行同步脚本：
 
-```bash
-cd /home/hanzexi/workspace/Blog
+```powershell
+cd D:\Download\moxingshujumulu\Hugo
 
 # 查看变更
 git status --short
 
 # 添加文件并提交
-git add content/posts/my-new-post.md hugo.yaml static/assets/icons/avatar.png
-git commit -m "feat: add new post about Hugo commands"
+git add -A
+git commit -m "post: 更新 Hugo 命令速查"
 
 # 推送到 GitHub（触发 CI/CD）
-GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519" git push origin main
+git push origin main
+
+# 可选：把 origin/main 同步到 VM #101 的实时预览
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-vm.ps1
+```
 
 ---
 
@@ -183,9 +204,9 @@ GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519" git push origin main
 
 ```yaml
 params:
-  avatar: # 头像配置（必须放在对应语言的 params 下）
+  avatar: # 头像放在 assets/icons/，由 Hugo 处理并生成指纹
     enabled: true
-    image: /assets/icons/avatar.png
+    image: icons/avatar.png
   
   homeInfoParams:
     Title: "欢迎来到我的博客"
@@ -200,19 +221,19 @@ menu:
 
 ---
 
-## VM #102 本地构建验证
+## VM #101 本地构建验证
 
-我们在 Ubuntu VM (#102) 上安装了 Hugo v0.161.1，用于快速测试：
+虚拟机 `ubuntu-vm101`（`192.168.18.101`）安装了与 GitHub Actions 一致的 Hugo v0.161.1 extended，用于构建校验和局域网实时预览：
 
 ```bash
-# SSH 到 VM #102（ubuntu@192.168.18.102）
-ssh ubuntu@192.168.18.102
+# 在 Win11 登录虚拟机（SSH 别名见 ~/.ssh/config）
+ssh hugo-vm
 
-# 同步代码并构建验证
-cd ~/workspace/blog && git pull origin main && hugo --minify
+# 以下在 VM 上执行：构建校验（不会提交或推送）
+cd /home/ubuntu/blog && ./deploy.sh
 
-# 启动本地预览（端口 :3000）
-hugo server -D --port 3000 --bind 0.0.0.0
+# 查看监听 1313 端口的实时预览服务
+systemctl status hugo-preview.service --no-pager
 ```
 
 ---
@@ -229,4 +250,4 @@ hugo server -D --port 3000 --bind 0.0.0.0
 
 ---
 
-> 💡 **提示**：本文使用 Hugo + PaperMod 主题搭建，通过 GitHub Actions 自动化部署至 GitHub Pages。每次推送到 `main` 分支都会触发完整构建流程。```bash
+> 💡 **提示**：本文使用 Hugo + PaperMod 主题搭建，通过 GitHub Actions 自动化部署至 GitHub Pages。每次推送到 `main` 分支都会触发完整构建流程。

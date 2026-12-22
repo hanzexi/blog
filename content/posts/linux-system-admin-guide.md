@@ -2,7 +2,7 @@
 title: "Linux 系统管理入门指南"
 date: 2026-05-22 03:54:25
 draft: false
-summary: "从零开始的 Linux 系统管理教程，包拣常用命令和权限控制。"
+summary: "从零开始的 Linux 系统管理教程，包括常用命令和权限控制。"
 tags:
   - "Linux"
   - "运维"

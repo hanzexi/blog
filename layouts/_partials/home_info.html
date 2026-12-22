@@ -1,0 +1,25 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    {{- with site.Params.avatar }}
+    {{- if .enabled }}
+    {{- with resources.Get .image }}
+    {{- $avatar := .Resize "96x96" }}
+    <div class="home-avatar">
+        <img src="{{ $avatar.RelPermalink }}" width="{{ $avatar.Width }}" height="{{ $avatar.Height }}"
+            alt="{{ site.Params.author | default site.Title }} 的头像" decoding="async">
+    </div>
+    {{- end }}
+    {{- end }}
+    {{- end }}
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end -}}

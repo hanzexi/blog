@@ -1,6 +1,5 @@
 ---
-title: "首页" # 页面标题，通常显示在浏览器标签页或页面顶部
-description: "欢迎访问我的博客" # 页面描述，用于 SEO 优化和社交媒体分享预览
+title: "My Blog" # 首页社交卡片标题，与站点名称保持一致
+description: "记录 Hugo、Docker、Python 等技术学习笔记与实践经验。" # 页面描述，用于 SEO 优化和社交媒体分享预览
 showSummary: false # 不在首页显示文章摘要列表
 ---
-

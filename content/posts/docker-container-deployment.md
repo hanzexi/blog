@@ -2,7 +2,7 @@
 title: "Docker 容器化部署实践"
 date: 2026-05-22 03:54:25
 draft: false
-summary: "学习 Docker Compose 多容器排排，实现一锯部署完整应用栈。"
+summary: "学习 Docker Compose 多容器编排，实现一键部署完整应用栈。"
 tags:
   - "Docker"
   - "DevOps"

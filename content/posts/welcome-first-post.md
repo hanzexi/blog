@@ -12,4 +12,4 @@ categories:
 
 ## 没有最好，只有更好
 
-这个博客会记录我学习技术的足迹，包括 Linux 系统管理、Docker 容容器化、Python 自动化等。
+这个博客会记录我学习技术的足迹，包括 Linux 系统管理、Docker 容器化、Python 自动化等。
