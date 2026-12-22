@@ -1,0 +1,24 @@
+{{- $related := site.RegularPages.Related . | first 3 -}}
+{{- with $related }}
+<section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 class="related-posts__title" id="related-posts-title">相关文章</h2>
+    <ul class="related-posts__list">
+        {{- range . }}
+        {{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 90 }}
+        <li class="related-post">
+            <a class="related-post__link" href="{{ .RelPermalink }}">
+                <span class="related-post__title">{{ .LinkTitle }}</span>
+                <span class="related-post__meta">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{{ .ReadingTime }} 分钟阅读</span>
+                </span>
+                {{- with $summary }}
+                <span class="related-post__summary">{{ . }}</span>
+                {{- end }}
+            </a>
+        </li>
+        {{- end }}
+    </ul>
+</section>
+{{- end }}

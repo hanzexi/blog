@@ -1,0 +1,6 @@
+{{- $isArticle := and .IsPage (ne .Layout "archives") (ne .Layout "search") -}}
+{{- if $isArticle -}}
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+{{- $features := resources.Get "js/post-features.js" | minify | fingerprint -}}
+<script defer crossorigin="anonymous" src="{{ $features.RelPermalink }}" integrity="{{ $features.Data.Integrity }}"></script>
+{{- end -}}

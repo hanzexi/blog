@@ -23,7 +23,14 @@ params:
   author: hanzexi
   defaultTheme: auto          # auto（跟随系统）、light 或 dark
   ShowReadingTime: true
-  ShowShareButtons: false
+  ShowShareButtons: true
+  # 自定义分享栏：复制链接、系统分享、微博、X、Telegram。
+  ShareButtons:
+    - copy
+    - native
+    - weibo
+    - x
+    - telegram
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   ShowToc: true
@@ -79,6 +86,19 @@ outputs:
     - HTML
     - RSS
     - JSON
+
+# 相关文章：优先匹配标签，其次自定义关键词，最后用分类做弱关联。
+related:
+  includeNewer: true
+  threshold: 30
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+    - name: keywords
+      weight: 60
+    - name: categories
+      weight: 30
 
 # 没有显式日期时，优先使用文件名中的日期。
 frontmatter:

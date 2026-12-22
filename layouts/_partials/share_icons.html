@@ -1,0 +1,52 @@
+{{- $pageurl := .Permalink -}}
+{{- $title := .Title | plainify -}}
+{{- $buttons := .Param "ShareButtons" | default (slice "copy" "native" "weibo" "x" "telegram") -}}
+<ul class="share-buttons share-buttons--enhanced" aria-label="分享这篇文章">
+    {{- if in $buttons "copy" }}
+    <li>
+        <button type="button" class="share-copy" data-url="{{ $pageurl }}" aria-label="复制文章链接" title="复制链接">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span data-share-label>复制链接</span>
+        </button>
+    </li>
+    {{- end }}
+    {{- if in $buttons "native" }}
+    <li>
+        <button type="button" class="share-native" data-url="{{ $pageurl }}" data-title="{{ $title }}"
+            aria-label="系统分享" title="系统分享" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>系统分享</span>
+        </button>
+    </li>
+    {{- end }}
+    {{- if in $buttons "weibo" }}
+    <li>
+        <a href="https://service.weibo.com/share/share.php?url={{ $pageurl | urlquery }}&title={{ $title | urlquery }}"
+            target="_blank" rel="noopener noreferrer" aria-label="分享到微博" title="分享到微博">微博</a>
+    </li>
+    {{- end }}
+    {{- if or (in $buttons "x") (in $buttons "twitter") }}
+    <li>
+        <a href="https://x.com/intent/tweet/?text={{ $title | urlquery }}&url={{ $pageurl | urlquery }}"
+            target="_blank" rel="noopener noreferrer" aria-label="分享到 X" title="分享到 X">X</a>
+    </li>
+    {{- end }}
+    {{- if in $buttons "telegram" }}
+    <li>
+        <a href="https://telegram.me/share/url?url={{ $pageurl | urlquery }}&text={{ $title | urlquery }}"
+            target="_blank" rel="noopener noreferrer" aria-label="分享到 Telegram" title="分享到 Telegram">Telegram</a>
+    </li>
+    {{- end }}
+</ul>
+<span class="share-feedback" role="status" aria-live="polite"></span>
