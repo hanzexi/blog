@@ -1993,6 +1993,10 @@ a {
     transform: translateY(-2px);
 }
 
+.article-shell .paginav a:only-child {
+    width: 100%;
+}
+
 .article-shell .paginav .title {
     color: var(--secondary);
     font-family: var(--font-mono);
