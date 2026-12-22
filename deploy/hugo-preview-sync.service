@@ -1,0 +1,13 @@
+[Unit]
+Description=Fast-forward hanzexi/blog for the Hugo preview
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/blog
+Environment=GIT_TERMINAL_PROMPT=0
+ExecStart=/usr/bin/git pull --ff-only --quiet
+TimeoutStartSec=20

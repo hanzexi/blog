@@ -1,7 +1,9 @@
-# baseURL (local dev): http://192.168.18.102:3000/
+# 生产环境地址：必须与 CNAME 和 GitHub Pages 自定义域名一致。
+# 本地预览由 deploy/hugo-preview.service 用 --baseURL 覆盖为 http://192.168.18.101:1313/。
 baseURL: https://blog.986520.xyz/
 title: My Blog # 网站标题
 theme: PaperMod # 使用的主题名称
+timeZone: Asia/Shanghai # 文章日期和构建时间按北京时间处理
 
 # 代码高亮配置 (Chroma)
 markup:
@@ -43,11 +45,7 @@ languages:
       
       socialIcons:
         - name: "github"
-          url: "https://github.com"
-        - name: "twitter"
-          url: "https://twitter.com"
-        - name: "linkedin"
-          url: "https://linkedin.com"
+          url: "https://github.com/hanzexi"
 
 menu:
   main: # 主菜单配置
@@ -77,5 +75,4 @@ frontmatter:
   date:
     - :filename
     - :default
-
 

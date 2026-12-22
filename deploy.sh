@@ -1,56 +1,29 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# 构建校验脚本（在虚拟机或任何已安装 Hugo 的环境运行）。
+# 真正的发布由 GitHub Actions 在 push main 后完成，本脚本不会提交或推送。
 
-# Hugo 博客一键部署脚本
+set -euo pipefail
 
-set -e
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+HUGO_BIN="${HUGO_BIN:-hugo}"
 
-# 配置
-REPO_DIR="/home/ubuntu/workspace/blog"
-PUBLIC_DIR="$REPO_DIR/public"
-COMMIT_MSG="${1:-Update: $(date '+%Y-%m-%d %H:%M:%S')}"
+cd "$REPO_DIR"
 
-echo "========================================"
-echo "       Hugo 博客一键部署脚本"
-echo "========================================"
-
-# 进入项目目录
-cd "$REPO_DIR" || { echo "Error: 无法进入目录 $REPO_DIR"; exit 1; }
-
-# 检查 Hugo 是否安装
-if ! command -v hugo &> /dev/null; then
-    echo "Error: Hugo 未安装"
-    exit 1
+if ! command -v "$HUGO_BIN" >/dev/null 2>&1; then
+  echo "错误：未找到 Hugo（$HUGO_BIN）。请先安装与 .github/workflows/deploy.yml 一致的版本。" >&2
+  exit 1
 fi
 
-# 清理旧的构建文件
-echo "[1/4] 清理旧构建..."
-rm -rf "$PUBLIC_DIR"
+echo "[1/3] Hugo 版本"
+"$HUGO_BIN" version
 
-# 构建站点
-echo "[2/4] 构建站点..."
-hugo --minify
+echo "[2/3] 构建站点"
+"$HUGO_BIN" --gc --minify "$@"
 
-# 检查构建结果
-if [ ! -d "$PUBLIC_DIR" ]; then
-    echo "Error: 构建失败，public 目录不存在"
-    exit 1
+if [[ ! -s "$REPO_DIR/public/index.html" ]]; then
+  echo "错误：构建失败，public/index.html 不存在。" >&2
+  exit 1
 fi
 
-echo "[3/4] 构建成功，共 $(find "$PUBLIC_DIR" -type f | wc -l) 个文件"
-
-# Git 提交并推送
-if [ -d "$PUBLIC_DIR/.git" ]; then
-    echo "[4/4] 部署到 GitHub Pages..."
-    cd "$PUBLIC_DIR" || exit 1
-
-    git add -A
-    git commit -m "$COMMIT_MSG"
-    git push origin gh-pages
-
-    echo "========================================"
-    echo "  部署完成!"
-    echo "========================================"
-else
-    echo "[4/4] public 目录不是 Git 仓库，跳过推送"
-    echo "构建完成，静态文件位于: $PUBLIC_DIR"
-fi
+echo "[3/3] 构建完成：$(find public -type f | wc -l) 个文件，$(du -sh public | cut -f1)"
+echo "发布方式：git push origin main → GitHub Actions → GitHub Pages"

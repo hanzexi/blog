@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "ms-vscode-remote.remote-ssh",
+    "redhat.vscode-yaml",
+    "ms-ceintl.vscode-language-pack-zh-hans"
+  ]
+}
