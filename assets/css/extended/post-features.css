@@ -94,6 +94,13 @@
     -webkit-line-clamp: 2;
 }
 
+/* Keep the previous/next post title plain when its pager link is hovered. */
+.paginav a:hover span:not(.title),
+.paginav a:focus-visible span:not(.title),
+.paginav span:hover:not(.title) {
+    text-decoration: none;
+}
+
 /* Share actions: compact pills with icons or labels, wrapping on small screens. */
 .share-buttons.share-buttons--enhanced {
     flex-wrap: wrap;
