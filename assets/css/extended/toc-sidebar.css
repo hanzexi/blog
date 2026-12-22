@@ -7,6 +7,48 @@
     --toc-sidebar-hover: #8fc7e8;
 }
 
+/* Replace the default disclosure triangle with a softer, rotating chevron. */
+.post-single details.toc summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.post-single details.toc summary::-webkit-details-marker {
+    display: none;
+}
+
+.post-single details.toc summary::before {
+    content: "";
+    flex: none;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-inline-start: 0.1rem;
+    border-right: 1.8px solid var(--secondary);
+    border-bottom: 1.8px solid var(--secondary);
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease, border-color 0.18s ease;
+}
+
+.post-single details.toc[open] summary::before {
+    transform: rotate(45deg);
+}
+
+.post-single details.toc summary:hover {
+    color: var(--toc-sidebar-hover);
+}
+
+.post-single details.toc summary:hover::before {
+    border-color: var(--toc-sidebar-hover);
+}
+
+.post-single details.toc summary .title {
+    margin-inline-start: 0;
+}
+
 @media (min-width: 1220px) {
     .post-single details.toc {
         position: fixed;
