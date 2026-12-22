@@ -9,6 +9,11 @@ enableRobotsTXT: true
 
 # 代码高亮配置（Chroma）。PaperMod 内置的配色为 Catppuccin Macchiato。
 markup:
+  # Hugo 自动目录只保留二级章节；PaperMod 默认自定义目录不受影响。
+  tableOfContents:
+    startLevel: 2
+    endLevel: 2
+    ordered: false
   highlight:
     noClasses: false          # 使用 Chroma CSS 类（PaperMod 要求为 false）
     style: catppuccin-macchiato
