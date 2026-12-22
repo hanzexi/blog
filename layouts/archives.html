@@ -39,16 +39,16 @@
                             <span class="archive-item__day">{{ .Date.Format "02" }}</span>
                             <span class="archive-item__month">{{ .Date.Format "01" }} 月</span>
                         </time>
-                        <span class="archive-item__body">
-                            <span class="archive-item__head">
-                                <span class="archive-item__title">{{ .Title }}</span>
+                        <div class="archive-item__body">
+                            <div class="archive-item__head">
+                                <h3 class="archive-item__title">{{ .Title }}</h3>
                                 <span class="archive-item__read">{{ .ReadingTime }} 分钟</span>
-                            </span>
-                            <span class="archive-item__summary">{{ $summary }}</span>
-                            <span class="archive-item__tags">
+                            </div>
+                            <p class="archive-item__summary">{{ $summary }}</p>
+                            <div class="archive-item__tags">
                                 {{- range .GetTerms "tags" }}<span>#{{ .LinkTitle }}</span>{{ end -}}
-                            </span>
-                        </span>
+                            </div>
+                        </div>
                         <span class="archive-item__arrow" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -2581,7 +2581,7 @@ a {
    404
    -------------------------------------------------------------------------- */
 
-.not-found {
+.error-shell {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2591,7 +2591,7 @@ a {
     text-align: center;
 }
 
-.not-found__code {
+.error-shell__code {
     margin: 0 0 -12px;
     color: var(--accent-soft);
     font-family: var(--font-display);
@@ -2602,11 +2602,11 @@ a {
     -webkit-text-stroke: 1px var(--accent);
 }
 
-.not-found .eyebrow {
+.error-shell .eyebrow {
     margin-bottom: 14px;
 }
 
-.not-found h1 {
+.error-shell h1 {
     margin: 0 0 16px;
     color: var(--primary);
     font-family: var(--font-display);
@@ -2614,7 +2614,7 @@ a {
     line-height: 1.35;
 }
 
-.not-found > p:not(.not-found__code):not(.eyebrow) {
+.error-shell > p:not(.error-shell__code):not(.eyebrow) {
     max-width: 520px;
     margin: 0 0 28px;
     color: var(--secondary);
@@ -3296,7 +3296,7 @@ a {
         bottom: 16px;
     }
 
-    .not-found {
+    .error-shell {
         padding-top: 68px;
     }
 }
