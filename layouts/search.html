@@ -1,0 +1,39 @@
+{{- define "main" }}
+{{- $total := len (where site.RegularPages "Section" "posts") }}
+<div class="search-shell">
+    <header class="page-header search-header">
+        <p class="eyebrow">SEARCH THE NOTES</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <div class="post-description">{{ . }}</div>
+        {{- end }}
+    </header>
+
+    <div id="searchbox" class="searchbox" role="search">
+        <div class="search-field">
+            <svg class="search-field__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="M16 16l4.5 4.5"></path>
+            </svg>
+            <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default "搜索笔记…" }}"
+                aria-label="搜索笔记" type="search" autocomplete="off" maxlength="64">
+            <span class="search-field__key" aria-hidden="true"><kbd>Esc</kbd></span>
+        </div>
+        <div class="search-hints">
+            <span class="search-hints__label">试试</span>
+            <button class="search-suggestion" type="button" data-query="Hugo">Hugo</button>
+            <button class="search-suggestion" type="button" data-query="Docker">Docker</button>
+            <button class="search-suggestion" type="button" data-query="Python">Python</button>
+            <button class="search-suggestion" type="button" data-query="Linux">Linux</button>
+        </div>
+        <p id="searchState" class="search-state" role="status" aria-live="polite">输入关键词，开始检索 {{ $total }} 篇笔记。</p>
+        <ul id="searchResults" class="searchResults" aria-label="搜索结果"></ul>
+    </div>
+
+    <div class="search-tip">
+        <span class="search-tip__icon" aria-hidden="true">i</span>
+        <p>支持标题、标签、摘要与正文检索。使用 <kbd>↑</kbd> <kbd>↓</kbd> 在结果间移动，按 <kbd>Esc</kbd> 清空关键词。</p>
+    </div>
+</div>
+{{- end }}

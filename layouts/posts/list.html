@@ -1,0 +1,34 @@
+{{- define "main" }}
+{{- $pages := .RegularPages.ByDate.Reverse }}
+<div class="collection-shell">
+    <header class="page-header collection-header">
+        <p class="eyebrow">ALL NOTES</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <div class="post-description">{{ . | markdownify }}</div>
+        {{- end }}
+        <p class="collection-count">共 {{ len $pages }} 篇笔记 · 持续更新</p>
+    </header>
+    {{- if .Content }}
+    <div class="post-content md-content collection-intro">{{ .Content }}</div>
+    {{- end }}
+    {{- $paginator := .Paginate $pages }}
+    <div class="notes-grid notes-grid--collection">
+        {{- range $index, $post := $paginator.Pages }}
+        {{ partial "note_card.html" (dict "page" $post "featured" false "index" $index) }}
+        {{- end }}
+    </div>
+    {{- if gt $paginator.TotalPages 1 }}
+    <footer class="page-footer">
+        <nav class="pagination" aria-label="分页导航">
+            {{- if $paginator.HasPrev }}
+            <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">← 上一页</a>
+            {{- end }}
+            {{- if $paginator.HasNext }}
+            <a class="next" href="{{ $paginator.Next.URL | absURL }}">下一页 →</a>
+            {{- end }}
+        </nav>
+    </footer>
+    {{- end }}
+</div>
+{{- end }}

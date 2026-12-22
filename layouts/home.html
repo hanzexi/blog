@@ -1,0 +1,127 @@
+{{- define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $posts = $posts.ByDate.Reverse }}
+{{- $count := len $posts }}
+{{- $topics := first 4 (site.Taxonomies.tags.ByCount) }}
+{{- $latest := index $posts 0 }}
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">技术手记 · FIELD NOTES</p>
+        <h1 id="hero-title">把技术写清楚，<br><em>把经验留下来。</em></h1>
+        <p class="hero-lead">这里记录 Hugo、Docker、Python 与 Linux 的实践笔记——从第一次配置，到每一次真正解决问题。</p>
+        <div class="hero-actions">
+            <a class="button button--primary" href="#library">
+                开始阅读
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+            </a>
+            <a class="button button--ghost" href="{{ "search/" | relLangURL }}">
+                搜索笔记
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="M16 16l4.5 4.5"></path>
+                </svg>
+            </a>
+        </div>
+        <dl class="hero-stats" aria-label="站点概览">
+            <div>
+                <dt>篇笔记</dt>
+                <dd>{{ printf "%02d" $count }}</dd>
+            </div>
+            <div>
+                <dt>个标签</dt>
+                <dd>{{ printf "%02d" (len site.Taxonomies.tags) }}</dd>
+            </div>
+            <div>
+                <dt>最近更新</dt>
+                <dd>{{ $latest.Date.Format "2006.01" }}</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="hero-art" aria-label="Hanzexi 技术手记封面">
+        <div class="note-sheet">
+            <div class="note-sheet__top">
+                <span>HANZEXI / NOTES</span>
+                <span>VOL. 01</span>
+            </div>
+            <div class="note-sheet__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 25c6-1 9-5 12-11 2-4 4-6 8-8-1 5-2 9-5 12-3 3-7 4-11 4"></path>
+                    <path d="M6 25l7-7"></path>
+                    <path d="M14 18l-1-5"></path>
+                </svg>
+            </div>
+            <p class="note-sheet__kicker">本期关键词</p>
+            <h2>Build ·<br>Write ·<br><em>Share.</em></h2>
+            <div class="note-sheet__rule"></div>
+            <div class="note-sheet__topics">
+                {{- range $topics }}<span>{{ .Page.LinkTitle }}</span>{{ end -}}
+            </div>
+            <div class="note-sheet__bottom">
+                <span>EST. 2026</span>
+                <span class="note-sheet__seal" aria-hidden="true">记</span>
+            </div>
+        </div>
+        <div class="float-card float-card--latest">
+            <span class="float-card__label">最新笔记</span>
+            <strong>{{ $latest.Title }}</strong>
+            <span class="float-card__meta">{{ $latest.Date.Format "2006.01.02" }} · {{ $latest.ReadingTime }} 分钟</span>
+        </div>
+        <div class="float-card float-card--topics" aria-hidden="true">
+            <span>Hugo</span><span>Docker</span><span>Python</span><span>Linux</span>
+        </div>
+    </div>
+</section>
+
+<section class="library" id="library" aria-labelledby="library-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">THE LIBRARY</p>
+            <h2 id="library-title">最新笔记</h2>
+        </div>
+        <p class="section-heading__note">从工具到方法，按主题慢慢读。</p>
+    </div>
+
+    <div class="topic-filter" role="group" aria-label="按主题筛选笔记">
+        <button class="topic-filter__btn is-active" type="button" data-filter="all" data-label="全部" aria-pressed="true">
+            全部<span>{{ $count }}</span>
+        </button>
+        {{- range $topics }}
+        <button class="topic-filter__btn" type="button" data-filter="{{ .Page.LinkTitle | lower }}"
+            data-label="{{ .Page.LinkTitle }}" aria-pressed="false">
+            {{ .Page.LinkTitle }}<span>{{ .Count }}</span>
+        </button>
+        {{- end }}
+    </div>
+
+    <p class="library-status" id="libraryStatus" role="status" aria-live="polite">共 {{ $count }} 篇笔记</p>
+
+    <div class="notes-grid" id="notesGrid">
+        {{- range $index, $post := $posts }}
+        {{ partial "note_card.html" (dict "page" $post "featured" (eq $index 0) "index" $index) }}
+        {{- end }}
+    </div>
+    <p class="library-empty" id="libraryEmpty" hidden>这个主题下暂时还没有笔记，换一个看看。</p>
+</section>
+
+<section class="closing-note" aria-labelledby="closing-title">
+    <div>
+        <p class="eyebrow">FROM THE NOTEBOOK</p>
+        <h2 id="closing-title">“写作，是为了把问题想明白。”</h2>
+        <p>按时间浏览全部记录，看看这个博客如何一步步长成。</p>
+    </div>
+    <a class="button button--light" href="{{ "archives/" | relLangURL }}">
+        打开档案
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+    </a>
+</section>
+{{- end }}

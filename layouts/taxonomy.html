@@ -1,0 +1,25 @@
+{{- define "main" }}
+{{- $type := .Type }}
+<div class="collection-shell taxonomy-shell">
+    <header class="page-header collection-header">
+        <p class="eyebrow">{{ if eq $type "tags" }}TOPICS{{ else }}CATEGORIES{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <div class="post-description">{{ . | markdownify }}</div>
+        {{- end }}
+        <p class="collection-count">共 {{ len .Data.Terms }} 个{{ .Title }}</p>
+    </header>
+    <ul class="terms-tags terms-tags--index">
+        {{- range $key, $value := .Data.Terms.Alphabetical }}
+        {{- with site.GetPage (printf "/%s/%s" $type $key) }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                <span class="term-name">{{ .LinkTitle }}</span>
+                <span class="term-count">{{ $value.Count }}</span>
+            </a>
+        </li>
+        {{- end }}
+        {{- end }}
+    </ul>
+</div>
+{{- end }}

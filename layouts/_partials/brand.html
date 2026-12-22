@@ -1,0 +1,13 @@
+{{- $class := .class | default "" -}}
+<a class="brand {{ $class }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} · 首页">
+    <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+            <path d="M10 9v18M10 18h11M21 9v18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="27.5" cy="10" r="2.8" fill="#df8a62"></circle>
+        </svg>
+    </span>
+    <span class="brand-copy">
+        <span class="brand-name">Hanzexi</span>
+        <span class="brand-sub">技术手记</span>
+    </span>
+</a>

@@ -70,6 +70,16 @@ Win11 VSCode 编辑
 
 > 本仓库的本地提交身份已设为 `hanzexi <hanzexi@users.noreply.github.com>`，无需修改全局 Git 配置。预览同步跟随 GitHub 的 `origin/main`，所以要先 `git push`；只提交不推送的改动不会出现在 VM 预览里。
 
+### 仅同步到虚拟机预览（不上传）
+
+如果只想在 VM 预览尚未公开的本地提交，不要使用上面的发布任务。先在本地提交（**不要执行 `git push`**），再运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-preview-only.ps1
+```
+
+脚本只读取本地 `HEAD`，经 SSH 发送 Git bundle，并在 VM 上快进；它不访问 GitHub、不执行推送，也不会修改本地分支的上游。VM 工作区必须干净，且 VM 当前 `HEAD` 是本地 `HEAD` 的祖先。VSCode 任务名为 **Hugo: 仅同步本地提交到 VM 预览（不推送）**。
+
 ## 常用命令（Win11）
 
 ```powershell

@@ -1,0 +1,48 @@
+{{- if not (.Param "hideFooter") }}
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            {{ partial "brand.html" (dict "class" "brand--footer") }}
+            <p>记录技术成长，分享编程心得。<br>在代码与系统之间，留下可复用的经验。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+            <div class="footer-col">
+                <span class="footer-heading">浏览</span>
+                <a href="{{ site.Home.RelPermalink }}">首页</a>
+                <a href="{{ "posts/" | relLangURL }}">全部文章</a>
+                <a href="{{ "archives/" | relLangURL }}">时间档案</a>
+            </div>
+            <div class="footer-col">
+                <span class="footer-heading">订阅与连接</span>
+                <a href="{{ "index.xml" | relLangURL }}">RSS 订阅</a>
+                <a href="{{ "search/" | relLangURL }}">搜索笔记</a>
+                <a href="https://github.com/hanzexi" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"></path>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <span>© {{ now.Year }} Hanzexi · 技术手记</span>
+        <span class="footer-credit">Built with
+            <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> &amp;
+            <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener">PaperMod</a>
+        </span>
+    </div>
+</footer>
+{{- end }}
+
+{{- if (not site.Params.disableScrollToTop) }}
+<a href="#top" id="top-link" class="top-link hidden" aria-label="回到顶部" title="回到顶部 (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"></path>
+    </svg>
+</a>
+{{- end }}
+
+{{- partial "extend_footer.html" . }}

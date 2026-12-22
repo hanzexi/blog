@@ -1,0 +1,67 @@
+{{- define "main" }}
+{{- $pages := where site.RegularPages "Section" "posts" }}
+{{- $pages = $pages.ByDate.Reverse }}
+<div class="archive-shell">
+    <header class="page-header archive-header">
+        <p class="eyebrow">ARCHIVE · 档案</p>
+        <h1>时间里的笔记</h1>
+        <div class="post-description">{{ .Description | default "按时间回看每一次记录与更新。" }}</div>
+        <div class="archive-tools">
+            <span>共 {{ len $pages }} 篇笔记</span>
+            {{- with site.Home.OutputFormats.Get "rss" }}
+            <a class="rss-link" href="{{ .RelPermalink }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                    <circle cx="5" cy="19" r="1"></circle>
+                </svg>
+                RSS 订阅
+            </a>
+            {{- end }}
+        </div>
+    </header>
+
+    <div class="archive-timeline">
+        {{- range $pages.GroupByDate "2006" }}
+        {{- if ne .Key "0001" }}
+        <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+            <div class="archive-year__label">
+                <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+                <span>{{ len .Pages }} 篇记录</span>
+            </div>
+            <ol class="archive-list">
+                {{- range .Pages }}
+                {{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 82 }}
+                <li>
+                    <a class="archive-item__link" href="{{ .RelPermalink }}" aria-label="阅读《{{ .Title }}》">
+                        <time class="archive-item__date" datetime="{{ .Date.Format "2006-01-02" }}">
+                            <span class="archive-item__day">{{ .Date.Format "02" }}</span>
+                            <span class="archive-item__month">{{ .Date.Format "01" }} 月</span>
+                        </time>
+                        <span class="archive-item__body">
+                            <span class="archive-item__head">
+                                <span class="archive-item__title">{{ .Title }}</span>
+                                <span class="archive-item__read">{{ .ReadingTime }} 分钟</span>
+                            </span>
+                            <span class="archive-item__summary">{{ $summary }}</span>
+                            <span class="archive-item__tags">
+                                {{- range .GetTerms "tags" }}<span>#{{ .LinkTitle }}</span>{{ end -}}
+                            </span>
+                        </span>
+                        <span class="archive-item__arrow" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M9 7h8v8"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+                {{- end }}
+            </ol>
+        </section>
+        {{- end }}
+        {{- end }}
+    </div>
+</div>
+{{- end }}

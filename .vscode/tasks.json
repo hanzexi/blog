@@ -29,6 +29,19 @@
       "problemMatcher": []
     },
     {
+      "label": "Hugo: 仅同步本地提交到 VM 预览（不推送）",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\sync-preview-only.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
       "label": "Hugo: 打开 VM 预览",
       "type": "process",
       "command": "powershell",

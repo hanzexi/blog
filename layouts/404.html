@@ -1,0 +1,12 @@
+{{- define "main" }}
+<div class="not-found">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <p class="eyebrow">LOST IN THE NOTES</p>
+    <h1>这一页，还没有写进手记。</h1>
+    <p>链接可能已经移动，或者从未存在。回到首页，继续翻翻其他笔记。</p>
+    <div class="hero-actions">
+        <a class="button button--primary" href="{{ site.Home.RelPermalink }}">回到首页</a>
+        <a class="button button--ghost" href="{{ "search/" | relLangURL }}">搜索笔记</a>
+    </div>
+</div>
+{{- end }}
