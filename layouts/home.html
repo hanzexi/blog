@@ -2,7 +2,7 @@
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- $posts = $posts.ByDate.Reverse }}
 {{- $count := len $posts }}
-{{- $topicNames := slice "Hugo" "Docker" "Python" "Linux" -}}
+{{- $topicNames := slice "Git" "Docker" "Python" "Linux" -}}
 {{- $topics := slice -}}
 {{- range $topicNames -}}
     {{- $term := site.GetPage (printf "/tags/%s" (lower .)) -}}
