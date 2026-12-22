@@ -304,6 +304,11 @@
 
         searchInput.addEventListener("input", scheduleSearchState);
         searchInput.addEventListener("search", scheduleSearchState);
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && document.activeElement === searchInput) {
+                window.setTimeout(updateSearchState, 0);
+            }
+        });
         new MutationObserver(scheduleSearchState).observe(searchResults, { childList: true });
         new MutationObserver(scheduleSearchState).observe(searchInput, {
             attributes: true,

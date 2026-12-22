@@ -78,7 +78,7 @@ Win11 VSCode 编辑
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-preview-only.ps1
 ```
 
-脚本只读取本地 `HEAD`，经 SSH 发送 Git bundle，并在 VM 上快进；它不访问 GitHub、不执行推送，也不会修改本地分支的上游。VM 工作区必须干净，且 VM 当前 `HEAD` 是本地 `HEAD` 的祖先。VSCode 任务名为 **Hugo: 仅同步本地提交到 VM 预览（不推送）**。
+脚本只读取本地 `HEAD`，经 SSH 发送 Git bundle，在 VM 上快进并重启 `hugo-preview.service`；它不访问 GitHub、不执行推送，也不会修改本地分支的上游。VM 工作区必须干净，且 VM 当前 `HEAD` 是本地 `HEAD` 的祖先。VSCode 任务名为 **Hugo: 仅同步本地提交到 VM 预览（不推送）**。
 
 ## 常用命令（Win11）
 

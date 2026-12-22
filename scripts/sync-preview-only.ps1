@@ -50,7 +50,7 @@ try {
     if ($LASTEXITCODE -ne 0 -or $localSha -notmatch '^[0-9a-f]{40}$') { throw 'Cannot resolve the local HEAD commit.' }
     Write-Host "Local commit: $($localSha.Substring(0, 7))"
 
-    Write-Host '[1/4] Checking VM checkout ...'
+    Write-Host '[1/5] Checking VM checkout ...'
     $result = Invoke-External -Exe $Ssh -Arguments ($SshOptions + @($VmHost, "git -C '$VmRepo' rev-parse HEAD"))
     if ($result.Code -ne 0) { throw "Cannot read VM HEAD:`n$($result.Output)" }
     $vmHead = ($result.Output -split "`n" | Select-Object -Last 1).Trim()
@@ -67,17 +67,17 @@ try {
         return
     }
 
-    Write-Host '[2/4] Creating a local Git bundle (no network, no push) ...'
+    Write-Host '[2/5] Creating a local Git bundle (no network, no push) ...'
     $LocalBundle = Join-Path ([IO.Path]::GetTempPath()) ("hugo-preview-local-{0}.bundle" -f [guid]::NewGuid().ToString('N'))
     $result = Invoke-External -Exe $Git -Arguments @('-C', $RepoDir, 'bundle', 'create', $LocalBundle, 'HEAD')
     if ($result.Code -ne 0) { throw "git bundle create failed:`n$($result.Output)" }
 
     $RemoteBundle = "/tmp/hugo-preview-local-$([guid]::NewGuid().ToString('N')).bundle"
-    Write-Host '[3/4] Copying the bundle to the VM over SSH ...'
+    Write-Host '[3/5] Copying the bundle to the VM over SSH ...'
     $result = Invoke-External -Exe $Scp -Arguments ($SshOptions + @($LocalBundle, "${VmHost}:${RemoteBundle}"))
     if ($result.Code -ne 0) { throw "scp failed:`n$($result.Output)" }
 
-    Write-Host '[4/4] Fast-forwarding the VM preview checkout ...'
+    Write-Host '[4/5] Fast-forwarding the VM preview checkout ...'
     $remoteCommand = "set -e; cd '$VmRepo'; git fetch --quiet '$RemoteBundle' 'HEAD:refs/remotes/preview/local'; if ! git merge-base --is-ancestor HEAD '$localSha'; then echo 'NOT_FAST_FORWARD'; exit 20; fi; git merge --ff-only --quiet '$localSha'; git rev-parse HEAD"
     $result = Invoke-External -Exe $Ssh -Arguments ($SshOptions + @($VmHost, $remoteCommand))
     if ($result.Code -ne 0) {
@@ -89,6 +89,15 @@ try {
 
     $newHead = ($result.Output -split "`n" | Select-Object -Last 1).Trim()
     if ($newHead -ne $localSha) { throw "VM HEAD ($newHead) does not match local HEAD ($localSha)." }
+
+    Write-Host '[5/5] Restarting the preview service ...'
+    $restart = Invoke-External -Exe $Ssh -Arguments ($SshOptions + @($VmHost, "if sudo -n systemctl restart hugo-preview.service 2>/dev/null; then echo RESTARTED; else echo RESTART_SKIPPED; fi"))
+    if ($restart.Output -match 'RESTARTED') {
+        Write-Host 'Preview service restarted.'
+    }
+    else {
+        Write-Host 'WARNING: could not restart the preview service automatically. The file watcher may still rebuild it.' -ForegroundColor Yellow
+    }
 
     Write-Host "Preview synced to local commit $($localSha.Substring(0, 7)) - nothing was pushed." -ForegroundColor Green
     Write-Host 'Open http://192.168.18.101:1313/ (Hugo rebuilds automatically in a few seconds).'

@@ -8,7 +8,7 @@
     --entry: #fbf9f3;
     --entry-strong: #fffdf8;
     --primary: #182820;
-    --secondary: #69776e;
+    --secondary: #5f6d64;
     --tertiary: #b9c4b9;
     --content: #26362e;
     --code-bg: #ece6da;
@@ -689,8 +689,8 @@ a {
 }
 
 .float-card--latest {
-    bottom: 0;
-    left: -6px;
+    bottom: -8px;
+    left: -10px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2890,6 +2890,14 @@ a {
         padding: 42px 0 34px;
     }
 
+    .float-card--latest {
+        display: none;
+    }
+
+    .hero-art {
+        min-height: 390px;
+    }
+
     .hero h1 {
         font-size: clamp(2.5rem, 10.5vw, 3.5rem);
         line-height: 1.23;
@@ -3131,17 +3139,6 @@ a {
     }
 
     .float-card--latest {
-        bottom: 0;
-        left: 0;
-        width: 192px;
-        padding: 12px 13px;
-    }
-
-    .float-card strong {
-        font-size: 0.8rem;
-    }
-
-    .float-card--topics {
         display: none;
     }
 

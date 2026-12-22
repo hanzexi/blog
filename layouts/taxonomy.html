@@ -11,11 +11,13 @@
     </header>
     <ul class="terms-tags terms-tags--index">
         {{- range $key, $value := .Data.Terms.Alphabetical }}
-        {{- with site.GetPage (printf "/%s/%s" $type $key) }}
+        {{- $name := .Name }}
+        {{- $count := .Count }}
+        {{- with site.GetPage (printf "/%s/%s" $type $name) }}
         <li>
             <a href="{{ .RelPermalink }}">
                 <span class="term-name">{{ .LinkTitle }}</span>
-                <span class="term-count">{{ $value.Count }}</span>
+                <span class="term-count">{{ $count }}</span>
             </a>
         </li>
         {{- end }}
