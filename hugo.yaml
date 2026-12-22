@@ -22,6 +22,12 @@ params:
   description: "Hanzexi 的技术手记：记录 Hugo、Docker、Python 与 Linux 的实践笔记，把复杂的技术写清楚，把可复用的经验留下来。"
   author: hanzexi
   DateFormat: "2006年1月2日"
+  # 给图标 URL 加版本号，绕开浏览器对旧 favicon 的长期缓存。
+  assets:
+    favicon: "favicon.ico?v=20261223b"
+    favicon16x16: "favicon-16x16.png?v=20261223b"
+    favicon32x32: "favicon-32x32.png?v=20261223b"
+    apple_touch_icon: "apple-touch-icon.png?v=20261223b"
   defaultTheme: auto          # auto（跟随系统）、light 或 dark
   ShowReadingTime: true
   ShowShareButtons: true
